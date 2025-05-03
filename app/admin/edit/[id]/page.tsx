@@ -49,7 +49,7 @@ export default function EditProfilePage() {
   const [isUploading, setIsUploading] = React.useState(false)
   const [selectedFile, setSelectedFile] = React.useState<File | null>(null)
   const fileInputRef = React.useRef<HTMLInputElement>(null)
-  const [uploadOption, setUploadOption] = React.useState<'url' | 'file'>('url')
+  const [uploadOption, setUploadOption] = React.useState<string>('url')
 
   const [profileData, setProfileData] = React.useState<Partial<Profile>>({
     name: "",
@@ -240,8 +240,8 @@ export default function EditProfilePage() {
       const dataToSend = { ...profileData }
 
       Object.keys(dataToSend).forEach(key => {
-        if (dataToSend[key] === undefined) {
-          delete dataToSend[key]
+        if (dataToSend[key as keyof typeof dataToSend] === undefined) {
+          delete dataToSend[key as keyof typeof dataToSend]
         }
       })
 
@@ -670,8 +670,8 @@ export default function EditProfilePage() {
                         <Button
                           type="button"
                           size="sm"
-                          variant={uploadOption === 'url' ? 'default' : 'ghost'}
-                          className={uploadOption === 'url' ? 'bg-orange-600 text-white hover:bg-orange-700' : 'text-orange-700 hover:bg-orange-100'}
+                          variant={uploadOption.toString() === 'url' ? 'default' : 'ghost'}
+                          className={uploadOption.toString() === 'url' ? 'bg-orange-600 text-white hover:bg-orange-700' : 'text-orange-700 hover:bg-orange-100'}
                           onClick={() => {
                             setUploadOption('url');
                             setProfileData(prev => ({ ...prev, profile_picture_type: 'url' }));
@@ -682,8 +682,8 @@ export default function EditProfilePage() {
                         <Button
                           type="button"
                           size="sm"
-                          variant={uploadOption === 'file' ? 'default' : 'ghost'}
-                          className={uploadOption === 'file' ? 'bg-orange-600 text-white hover:bg-orange-700' : 'text-orange-700 hover:bg-orange-100'}
+                          variant={uploadOption.toString() === 'file' ? 'default' : 'ghost'}
+                          className={uploadOption.toString() === 'file' ? 'bg-orange-600 text-white hover:bg-orange-700' : 'text-orange-700 hover:bg-orange-100'}
                           onClick={() => {
                             setUploadOption('file');
                             setProfileData(prev => ({ ...prev, profile_picture_type: 'upload' }));
@@ -713,7 +713,7 @@ export default function EditProfilePage() {
                       </div>
                     )}
 
-                    {uploadOption === 'url' ? (
+                    {uploadOption.toString() === 'url' ? (
                       /* URL input option */
                       <div className="flex flex-col space-y-1.5">
                         <Input
@@ -722,7 +722,7 @@ export default function EditProfilePage() {
                           placeholder="Enter image URL"
                           value={profileData.profile_picture_url || ""}
                           onChange={handleInputChange}
-                          disabled={uploadOption === 'file'}
+                          disabled={uploadOption.toString() === 'file'}
                         />
                         <p className="text-xs text-muted-foreground">
                           Enter a direct link to an image file (JPG, PNG, etc.)

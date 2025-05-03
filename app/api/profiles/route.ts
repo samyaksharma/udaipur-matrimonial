@@ -9,15 +9,18 @@ export async function GET(request: Request) {
     const isActive = url.searchParams.get('active') === 'true';
     const includeHidden = url.searchParams.get('includeHidden') === 'true';
 
-    let query = db.select().from(profilesTable);
-
+    let profiles;
+    
     if (isActive && !includeHidden) {
-      query = query.where(eq(profilesTable.isActive, true));
+      profiles = await db.select()
+        .from(profilesTable)
+        .where(eq(profilesTable.isActive, true))
+        .orderBy(desc(profilesTable.createdAt));
+    } else {
+      profiles = await db.select()
+        .from(profilesTable)
+        .orderBy(desc(profilesTable.createdAt));
     }
-
-    query = query.orderBy(desc(profilesTable.createdAt));
-
-    const profiles = await query;
 
     return NextResponse.json({ success: true, profiles });
   } catch (error) {
