@@ -10,7 +10,7 @@ export async function GET(request: Request) {
     const includeHidden = url.searchParams.get('includeHidden') === 'true';
 
     let profiles;
-    
+
     if (isActive && !includeHidden) {
       profiles = await db.select()
         .from(profilesTable)
@@ -26,7 +26,9 @@ export async function GET(request: Request) {
   } catch (error) {
     console.error("Error fetching profiles:", error);
     return NextResponse.json(
-      { success: false, message: "Failed to fetch profiles" },
+      {
+        success: false, message: "Failed to fetch profiles" + error
+      },
       { status: 500 }
     );
   }
