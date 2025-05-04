@@ -434,14 +434,14 @@ export default function EditProfilePage() {
   }
 
   return (
-    <div className="container mx-auto py-10">
+    <div className="container mx-auto py-10 px-2">
       <Toaster position="top-center" />
       <Card className="max-w-4xl mx-auto">
         <CardHeader>
           <div className="flex items-center justify-between">
             <div>
               <CardTitle>Edit Profile: {profileData.name}</CardTitle>
-              <CardDescription>
+              <CardDescription className="hidden md:block">
                 Update profile details for the Udaipur Matrimonial database
               </CardDescription>
             </div>
@@ -884,8 +884,8 @@ export default function EditProfilePage() {
               </div>
             </div>
 
-            <CardFooter className="flex justify-between px-0 pt-6 border-t">
-              <div className="flex gap-2">
+            <CardFooter className="flex justify-between px-0 pt-6 border-t flex-wrap">
+              <div className="flex gap-2 flex-wrap pb-2">
                 <Button
                   variant="outline"
                   type="button"

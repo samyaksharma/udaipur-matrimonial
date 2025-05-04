@@ -483,7 +483,7 @@ export default function ProfileDetailPage() {
               </div>
             </CardContent>
 
-            <CardFooter className="flex justify-center gap-3 py-5 px-6 border-t border-orange-100 mt-6">
+            <CardFooter className="flex justify-center gap-3 py-5 px-6 border-t border-orange-100 mt-6 flex-wrap">
               <Button
                 onClick={() => router.push('/')}
                 variant="outline"

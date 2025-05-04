@@ -273,7 +273,7 @@ export default function AdminPage() {
   };
 
   return (
-    <div className="container mx-auto py-10">
+    <div className="container mx-auto py-10 px-2">
       <Toaster position="top-center" />
 
       <div className="flex justify-between items-center mb-4">

@@ -198,7 +198,7 @@ export default function AdminFilesPage() {
   }
 
   return (
-    <div className="container mx-auto py-10">
+    <div className="container mx-auto py-10 px-2">
       <Toaster position="top-center" />
       <Card className="max-w-4xl mx-auto">
         <CardHeader>

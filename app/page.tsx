@@ -431,14 +431,29 @@ export default function Home() {
                     </Button>
                   </SheetTrigger>
                   <SheetContent className="w-full sm:max-w-md overflow-y-auto">
-                    <SheetHeader>
+                    <SheetHeader className='p-2'>
                       <SheetTitle className="font-serif">Filter Profiles</SheetTitle>
-                      <SheetDescription>
-                        Apply filters to find your perfect match
-                      </SheetDescription>
                     </SheetHeader>
 
-                    <div className="py-6 space-y-6">
+                    <SheetFooter className="sm:justify-between border-t  gap-1 mt-1 pb-0 pt-2 pl-1 pr-2 no-wrap flex-row ">
+                      <Button
+                        variant="ghost"
+                        className="text-stone-500 border border-stone-500 w-1/2"
+                        onClick={clearFilters}
+                      >
+                        Reset Filters
+                      </Button>
+                      <SheetClose asChild>
+                        <Button
+                          className="bg-orange-600 hover:bg-orange-700 w-1/2"
+                          onClick={applyFilters}
+                        >
+                          Apply Filters
+                        </Button>
+                      </SheetClose>
+                    </SheetFooter>
+
+                    <div className="py-2 space-y-6 px-2">
                       <Accordion type="single" collapsible className="w-full">
                         <AccordionItem value="gender">
                           <AccordionTrigger className="text-sm font-medium">Gender</AccordionTrigger>
@@ -747,7 +762,7 @@ export default function Home() {
                       </Accordion>
                     </div>
 
-                    <SheetFooter className="sm:justify-between border-t pt-4">
+                    {/* <SheetFooter className="sm:justify-between border-t pt-2 no-wrap">
                       <Button
                         variant="ghost"
                         className="text-stone-500"
@@ -763,7 +778,7 @@ export default function Home() {
                           Apply Filters
                         </Button>
                       </SheetClose>
-                    </SheetFooter>
+                    </SheetFooter> */}
                   </SheetContent>
                 </Sheet>
               </div>

@@ -1,8 +1,8 @@
-# Metamaterial Site - Udaipur
+# Matrimonial Site - Udaipur
 
 ## Overview
 
-Metamaterial Site - Udaipur is a web platform designed to showcase curated metamaterial profiles specific to Udaipur. The platform has two roles:
+Matrimonial Site - Udaipur is a web platform designed to showcase curated matrimonial profiles specific to Udaipur. The platform has two roles:
 
 - **Admin**: Can upload and manage profiles using a secure admin panel.
 - **User (Viewer)**: Can browse and view profiles but cannot create or edit them.
@@ -12,7 +12,7 @@ Metamaterial Site - Udaipur is a web platform designed to showcase curated metam
 ### Admin Panel
 
 - Secure login for admins.
-- Form-based interface to upload metamaterial profiles.
+- Form-based interface to upload matrimonial profiles.
 
 ### Profile Listing Page
 
